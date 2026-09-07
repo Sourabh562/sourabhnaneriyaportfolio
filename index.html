@@ -603,6 +603,106 @@
 
   /* ---------- COUNTER ---------- */
   .stat .num{font-variant-numeric:tabular-nums;}
+
+  /* ---------- HERO PARTICLE CANVAS ---------- */
+  #heroCanvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;opacity:0.7;}
+
+  /* ---------- SPOTLIGHT HOVER (cards) ---------- */
+  .spot{position:relative;isolation:isolate;}
+  .spot::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%), rgba(94,234,212,0.10), transparent 70%);
+    opacity:0;transition:opacity .35s ease;z-index:0;
+  }
+  .spot:hover::after{opacity:1;}
+  .spot > *{position:relative;z-index:1;}
+  #learning .spot::after{background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%), rgba(240,168,104,0.12), transparent 70%);}
+
+  /* ---------- SECTION TITLE REVEAL ---------- */
+  .sec-title{display:inline-block;}
+  .sec-head.reveal .sec-title{
+    clip-path:inset(0 100% 0 0);transition:clip-path .8s cubic-bezier(.16,.8,.3,1);
+  }
+  .sec-head.reveal.in .sec-title{clip-path:inset(0 0 0 0);}
+  .sec-head.reveal .sec-index{
+    opacity:0;transform:translateX(-8px);transition:opacity .5s ease .15s, transform .5s ease .15s;
+  }
+  .sec-head.reveal.in .sec-index{opacity:1;transform:translateX(0);}
+
+  /* ---------- TECH MARQUEE ---------- */
+  .marquee{
+    position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--surface);padding:14px 0;
+  }
+  .marquee::before,.marquee::after{
+    content:"";position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none;
+  }
+  .marquee::before{left:0;background:linear-gradient(90deg, var(--surface), transparent);}
+  .marquee::after{right:0;background:linear-gradient(270deg, var(--surface), transparent);}
+  .marquee-track{display:flex;width:max-content;animation:marqueeScroll 32s linear infinite;}
+  .marquee:hover .marquee-track{animation-play-state:paused;}
+  .marquee-item{
+    display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:13px;
+    color:var(--muted);white-space:nowrap;padding:0 28px;border-right:1px solid var(--line);
+  }
+  .marquee-item .icon{width:15px;height:15px;color:var(--cyan);}
+  @keyframes marqueeScroll{to{transform:translateX(-50%);}}
+
+  /* ---------- BACK TO TOP ---------- */
+  .to-top{
+    position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;
+    background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    cursor:pointer;z-index:150;opacity:0;pointer-events:none;transform:translateY(10px) scale(.9);
+    transition:opacity .3s ease, transform .3s ease, border-color .25s ease;
+  }
+  .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0) scale(1);}
+  .to-top:hover{border-color:var(--cyan);}
+  .to-top svg{width:16px;height:16px;color:var(--cyan);position:relative;z-index:1;}
+  .to-top svg.ring{position:absolute;inset:0;width:48px;height:48px;transform:rotate(-90deg);}
+  .to-top svg.ring circle{fill:none;stroke:var(--line);stroke-width:2;}
+  .to-top svg.ring circle.fill{stroke:var(--cyan);stroke-dasharray:130;stroke-dashoffset:130;transition:stroke-dashoffset .1s linear;}
+
+  /* ---------- SCRAMBLE TEXT (nav logo hover) ---------- */
+  .logo{cursor:default;}
+
+  /* ---------- CLICK / TAP RIPPLE ---------- */
+  .click-ripple{
+    position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;
+    pointer-events:none;z-index:998;
+    background:radial-gradient(circle, rgba(94,234,212,0.55), rgba(94,234,212,0) 70%);
+    transform:translate(-50%,-50%) scale(0);
+    animation:rippleOut .65s ease-out forwards;
+  }
+  @keyframes rippleOut{
+    0%{transform:translate(-50%,-50%) scale(0);opacity:.9;}
+    100%{transform:translate(-50%,-50%) scale(11);opacity:0;}
+  }
+  .cursor-dot.click{transform:translate(-50%,-50%) scale(2.4);}
+  .cursor-ring.click{transform:translate(-50%,-50%) scale(0.7);border-color:var(--cyan);}
+
+  /* ---------- 3D SCROLL-IN CARDS (mouse + touch) ---------- */
+  .reveal-3d{
+    opacity:0;
+    transform:perspective(1200px) rotateX(14deg) translateY(34px) scale(.97);
+    transform-origin:50% 100%;
+    transition:opacity .75s cubic-bezier(.16,.8,.3,1), transform .75s cubic-bezier(.16,.8,.3,1);
+    will-change:transform, opacity;
+  }
+  .reveal-3d.in{opacity:1;transform:perspective(1200px) rotateX(0deg) translateY(0) scale(1);}
+
+  /* ---------- DESKTOP 3D HOVER TILT (cards) ---------- */
+  .tilt3d{transform-style:preserve-3d;transition:transform .12s ease-out, box-shadow .3s ease;}
+  html.has-cursor .tilt3d:hover{box-shadow:0 20px 40px -22px rgba(0,0,0,0.6);}
+
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{animation:none !important;}
+    .reveal-3d{opacity:1 !important;transform:none !important;}
+    .click-ripple{display:none !important;}
+  }
+
+  @media (max-width:720px){
+    .reveal-3d{transform:perspective(900px) rotateX(9deg) translateY(24px) scale(.98);}
+  }
 </style>
 </head>
 <body>
@@ -807,6 +907,11 @@
 <div class="cursor-ring" id="cursorRing"></div>
 <div class="cursor-dot" id="cursorDot"></div>
 
+<button class="to-top" id="toTop" aria-label="Back to top">
+  <svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><circle class="fill" cx="24" cy="24" r="21"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
 <nav>
   <div class="wrap">
     <div class="logo"><span class="dot"></span>sourabh<span style="color:var(--muted)">.naneriya</span></div>
@@ -833,9 +938,27 @@
   </div>
 </nav>
 
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-java"/></svg>Java</span>
+    <span class="marquee-item"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-spring"/></svg>Spring Boot</span>
+    <span class="marquee-item"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-flux"/></svg>WebFlux</span>
+    <span class="marquee-item"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-aws"/></svg>AWS</span>
+    <span class="marquee-item"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-gcp"/></svg>GCP</span>
+    <span class="marquee-item"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-docker"/></svg>Docker</span>
+    <span class="marquee-item"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-k8s"/></svg>Kubernetes</span>
+    <span class="marquee-item"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-ai"/></svg>Spring AI</span>
+    <span class="marquee-item"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-db"/></svg>PostgreSQL</span>
+    <span class="marquee-item"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-jenkins"/></svg>Jenkins</span>
+    <span class="marquee-item"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-terraform"/></svg>Terraform</span>
+    <span class="marquee-item"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-rag"/></svg>RAG</span>
+  </div>
+</div>
+
 <header class="hero">
 
   <div class="hero-graphic" aria-hidden="true">
+    <canvas id="heroCanvas"></canvas>
     <svg viewBox="0 0 1040 640" preserveAspectRatio="none">
       <path class="node-line" d="M 40 220 C 220 220, 260 120, 460 140 S 760 260, 980 180" />
       <path class="node-line" d="M 980 380 C 800 380, 700 460, 520 420 S 200 300, 60 360" />
@@ -934,7 +1057,7 @@
       <span class="sec-sub">work_history.log</span>
     </div>
 
-    <div class="req reveal">
+    <div class="req reveal spot reveal-3d tilt3d">
       <div class="req-head">
         <span class="method">GET</span>
         <span class="route">/experience/serosoft-solutions</span>
@@ -953,7 +1076,7 @@
       </div>
     </div>
 
-    <div class="req reveal">
+    <div class="req reveal spot reveal-3d tilt3d">
       <div class="req-head">
         <span class="method">GET</span>
         <span class="route">/experience/cognizant</span>
@@ -972,11 +1095,12 @@
           <li>Implemented OAuth2 social login (Google), enforced secure coding with Fortify &amp; SonarQube, and applied GoF patterns (Builder, Factory, Strategy, Observer).</li>
           <li>Automated CI/CD with Jenkins — reduced deployment time by 50%; deployed on AWS (EC2, S3, Lambda, RDS, EKS) with load balancing and Elastic Beanstalk.</li>
           <li>Achieved 85%+ test coverage using JUnit &amp; Mockito (TDD); collaborated in Agile Scrum across the full sprint lifecycle.</li>
+		  <li>AI-powered coding assistants and effective prompt engineering, and use GenAI for technical research and documentation.</li>
         </ul>
       </div>
     </div>
 
-<div class="req reveal">
+<div class="req reveal spot reveal-3d tilt3d">
   <div class="req-head">
     <span class="method">GET</span>
     <span class="route">/experience/cognizant-intern</span>
@@ -1009,7 +1133,7 @@
       <span class="sec-sub">dependencies.json</span>
     </div>
 
-        <div class="skill-panel reveal">
+        <div class="skill-panel reveal spot reveal-3d tilt3d">
       <div class="term-bar">
         <span class="dotbtn r"></span><span class="dotbtn y"></span><span class="dotbtn g"></span>
         <span class="title">stack.config</span>
@@ -1064,7 +1188,7 @@
       <span class="sec-title-wrap"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 4.5v11L12 22l-8-4.5v-11L12 2Z"/><path d="M12 22V12"/><path d="m20 6.5-8 5.5-8-5.5"/></svg><span class="sec-title">Featured Projects</span></span>
     </div>
 
-    <div class="project-card reveal">
+    <div class="project-card reveal spot reveal-3d tilt3d">
       <div class="project-title">Express Store — Omnichannel Retail E-commerce</div>
       <div class="project-sub">Verizon (via Cognizant)</div>
       <div class="project-stack">
@@ -1167,7 +1291,7 @@
       </div>
     </div>
 
-    <div class="project-card project-card-compact reveal" style="margin-top:24px;">
+    <div class="project-card project-card-compact reveal spot reveal-3d tilt3d" style="margin-top:24px;">
       <div class="project-title">Java Interview Prep</div>
       <div class="project-sub">Personal project · interactive reference site</div>
       <p class="project-desc">Interactive Java interview preparation reference covering OOP, Collections, Concurrency, Java 8+ Streams, JVM, Generics, and more, with quizzes you can play to test your knowledge.</p>
@@ -1177,11 +1301,11 @@
       </a>
     </div>
 
-    <div class="project-card project-card-compact reveal" style="margin-top:24px;">
+    <div class="project-card project-card-compact reveal spot reveal-3d tilt3d" style="margin-top:24px;">
       <div class="project-title">TargetDesk — Company Intelligence &amp; Job Search Workspace</div>
       <div class="project-sub">Personal project · interactive company discovery platform</div>
       <p class="project-desc">A focused company-discovery platform for finding and exploring target companies and recruiting opportunities. Includes company discovery, company details, saved targets, search history, ratings, and interactive discovery workflows.</p>
-     
+      
       <a class="btn btn-ghost live-demo-btn" href="https://sourabh562.github.io/job_finder/" target="_blank" rel="noopener">
         Live Demo
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
@@ -1211,27 +1335,27 @@
     </div>
 
     <div class="learn-grid reveal-stagger reveal">
-      <div class="learn-card stagger-item">
+      <div class="learn-card stagger-item spot tilt3d">
         <div class="lc-title">LLM Integration &amp; Core APIs</div>
         <p>Mastered ChatClient/ChatModel abstraction for integrating multiple LLM providers (OpenAI, Ollama) into Spring Boot; practised multi-model orchestration using @Qualifier-based bean configuration.</p>
       </div>
-      <div class="learn-card stagger-item">
+      <div class="learn-card stagger-item spot tilt3d">
         <div class="lc-title">Prompt Engineering</div>
         <p>Applied system/user/assistant message roles, PromptTemplate with dynamic placeholders, external .st file loading, and structured output parsing.</p>
       </div>
-      <div class="learn-card stagger-item">
+      <div class="learn-card stagger-item spot tilt3d">
         <div class="lc-title">Advisors &amp; Observability</div>
         <p>Implemented Advisor middleware (SimpleLoggerAdvisor, SafeGuardAdvisor, MessageChatMemoryAdvisor); built a custom TokenPrintAdvisor to track token usage for cost management.</p>
       </div>
-      <div class="learn-card stagger-item">
+      <div class="learn-card stagger-item spot tilt3d">
         <div class="lc-title">Streaming &amp; Chat Memory</div>
         <p>Integrated Flux-based streaming responses; implemented multi-user chat memory with session isolation via conversationId, backed by JDBC persistence.</p>
       </div>
-      <div class="learn-card stagger-item">
+      <div class="learn-card stagger-item spot tilt3d">
         <div class="lc-title">RAG Pipeline &amp; Vector Search</div>
         <p>Built end-to-end RAG pipelines on a MariaDB vector store with embedding generation and cosine-similarity search, using QuestionAnswerAdvisor and RetrievalAugmentationAdvisor.</p>
       </div>
-      <div class="learn-card stagger-item">
+      <div class="learn-card stagger-item spot tilt3d">
         <div class="lc-title">Model Context Protocol (MCP)</div>
         <p>Studied MCP client-server architecture and Stdio/HTTP transport layers; integrated the FileSystem MCP server with Spring AI to drive file operations via natural-language prompts.</p>
       </div>
@@ -1595,6 +1719,148 @@
         btn.style.transform = 'translate(0,0)';
       });
     });
+  }
+
+  // Marquee: duplicate track content for seamless infinite loop
+  var mTrack = document.getElementById('marqueeTrack');
+  if(mTrack){ mTrack.innerHTML += mTrack.innerHTML; }
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Click / tap ripple effect (works for mouse + touch, all devices)
+  document.addEventListener('pointerdown', function(e){
+    var ripple = document.createElement('span');
+    ripple.className = 'click-ripple';
+    ripple.style.left = e.clientX + 'px';
+    ripple.style.top = e.clientY + 'px';
+    document.body.appendChild(ripple);
+    ripple.addEventListener('animationend', function(){ ripple.remove(); });
+    if(isFine){
+      var dot = document.getElementById('cursorDot');
+      var ring = document.getElementById('cursorRing');
+      if(dot) dot.classList.add('click');
+      if(ring) ring.classList.add('click');
+    }
+  });
+  document.addEventListener('pointerup', function(){
+    if(isFine){
+      var dot = document.getElementById('cursorDot');
+      var ring = document.getElementById('cursorRing');
+      if(dot) dot.classList.remove('click');
+      if(ring) ring.classList.remove('click');
+    }
+  });
+
+  // Desktop 3D hover tilt on cards (mouse-tracked rotateX/rotateY)
+  if(isFine && !reduceMotion){
+    document.querySelectorAll('.tilt3d').forEach(function(card){
+      card.addEventListener('mousemove', function(e){
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = 'perspective(1000px) rotateY('+(px*6)+'deg) rotateX('+(-py*6)+'deg) translateY(-2px)';
+      });
+      card.addEventListener('mouseleave', function(){
+        card.style.transform = '';
+      });
+    });
+  }
+
+  // Spotlight cursor-glow on cards
+  if(isFine && !reduceMotion){
+    document.querySelectorAll('.spot').forEach(function(el){
+      el.addEventListener('mousemove', function(e){
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  // Back-to-top button with circular scroll-progress ring
+  var toTop = document.getElementById('toTop');
+  var ringFill = toTop ? toTop.querySelector('.ring .fill') : null;
+  var RING_C = 130; // matches stroke-dasharray
+  function onToTopScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? h.scrollTop / max : 0;
+    if(toTop) toTop.classList.toggle('show', h.scrollTop > 480);
+    if(ringFill) ringFill.style.strokeDashoffset = (RING_C - p * RING_C).toFixed(1);
+  }
+  window.addEventListener('scroll', onToTopScroll, {passive:true});
+  onToTopScroll();
+  if(toTop){
+    toTop.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior: reduceMotion ? 'auto' : 'smooth'});
+    });
+  }
+
+  // Hero particle constellation (mouse-reactive, canvas)
+  var heroCanvas = document.getElementById('heroCanvas');
+  if(heroCanvas && !reduceMotion){
+    var ctx = heroCanvas.getContext('2d');
+    var heroWrap = heroCanvas.parentElement;
+    var W, H, particles = [];
+    var mouseP = {x:-9999, y:-9999};
+    var PCOUNT = window.innerWidth < 720 ? 26 : 52;
+
+    function resize(){
+      W = heroCanvas.width = heroWrap.offsetWidth;
+      H = heroCanvas.height = heroWrap.offsetHeight;
+    }
+    function initParticles(){
+      particles = [];
+      for(var i=0;i<PCOUNT;i++){
+        particles.push({
+          x: Math.random()*W, y: Math.random()*H,
+          vx: (Math.random()-0.5)*0.25, vy: (Math.random()-0.5)*0.25,
+          r: Math.random()*1.4 + 0.6
+        });
+      }
+    }
+    resize();
+    initParticles();
+    window.addEventListener('resize', function(){ resize(); });
+    heroWrap.addEventListener('mousemove', function(e){
+      var r = heroWrap.getBoundingClientRect();
+      mouseP.x = e.clientX - r.left; mouseP.y = e.clientY - r.top;
+    });
+    heroWrap.addEventListener('mouseleave', function(){ mouseP.x=-9999; mouseP.y=-9999; });
+
+    var cyan = 'rgba(94,234,212,';
+    function tick(){
+      ctx.clearRect(0,0,W,H);
+      for(var i=0;i<particles.length;i++){
+        var p = particles[i];
+        p.x += p.vx; p.y += p.vy;
+        if(p.x < 0 || p.x > W) p.vx *= -1;
+        if(p.y < 0 || p.y > H) p.vy *= -1;
+        var dxm = p.x - mouseP.x, dym = p.y - mouseP.y;
+        var distM = Math.sqrt(dxm*dxm + dym*dym);
+        if(distM < 140){
+          p.x += dxm/distM * 0.4; p.y += dym/distM * 0.4;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = cyan + '0.55)';
+        ctx.fill();
+        for(var j=i+1;j<particles.length;j++){
+          var q = particles[j];
+          var dx = p.x-q.x, dy = p.y-q.y;
+          var dist = Math.sqrt(dx*dx+dy*dy);
+          if(dist < 130){
+            ctx.beginPath();
+            ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y);
+            ctx.strokeStyle = cyan + (0.14*(1-dist/130)) + ')';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
   }
 })();
 </script>
