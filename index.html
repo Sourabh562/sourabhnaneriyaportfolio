@@ -183,6 +183,28 @@
   .btn-ghost{border:1px solid var(--line);color:var(--text);}
   .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
 
+  /* ---------- SCROLL-ROTATE hero photo (0deg -> 180deg) ---------- */
+  .photo-scroll-wrap{position:relative;perspective:1400px;}
+  .photo-flip{
+    position:relative;aspect-ratio:1/1;
+    transform-style:preserve-3d;
+    will-change:transform;
+  }
+  .photo-flip .photo-face{
+    position:absolute;inset:0;
+    border-radius:14px;overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:0 30px 60px -25px rgba(0,0,0,0.7);
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  }
+  .photo-face-back{
+    transform:rotateY(180deg);
+    background:linear-gradient(160deg, var(--surface-2), var(--surface));
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;
+  }
+  .photo-back-mark{font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:800;letter-spacing:-0.02em;color:var(--text);}
+  .photo-back-sub{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);}
+
   .photo-frame{
     position:relative;
     border-radius:14px;
@@ -300,6 +322,20 @@
   .chip-icon{width:14px;height:14px;flex:none;color:var(--cyan);}
   .chip-icon.amber{color:var(--amber);}
   .cert-icon{width:18px;height:18px;flex:none;color:var(--muted);}
+  /* ---------- 360° coin-spin cert badge ---------- */
+  .cert-badge{
+    width:36px;height:36px;flex:none;border-radius:50%;
+    background:var(--surface-2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    perspective:320px;
+  }
+  .cert-badge .cert-icon{
+    width:18px;height:18px;margin:0;
+    animation:coinspin 7s linear infinite;
+    transform-style:preserve-3d;
+  }
+  @keyframes coinspin{from{transform:rotateY(0deg);}to{transform:rotateY(360deg);}}
+  @media (prefers-reduced-motion:reduce){.cert-badge .cert-icon{animation:none;}}
 
   /* ---------- FEATURED PROJECT ---------- */
   .project-card{
@@ -1009,9 +1045,17 @@
         </div>
       </div>
 
-      <div class="photo-frame tilt" id="photoTilt">
-        <img src="SN.png" alt="Sourabh Naneriya">
-        <div class="photo-tag"><span>sourabh.jpg</span><span>3.2+ yrs · backend</span></div>
+      <div class="photo-scroll-wrap">
+        <div class="photo-flip" id="photoFlip">
+          <div class="photo-frame photo-face photo-face-front tilt" id="photoTilt">
+            <img src="SN.png" alt="Sourabh Naneriya">
+            <div class="photo-tag"><span>sourabh.jpg</span><span>3.2+ yrs · backend</span></div>
+          </div>
+          <div class="photo-face photo-face-back" aria-hidden="true">
+            <span class="photo-back-mark">SN<span class="accent">.</span></span>
+            <span class="photo-back-sub">java developer</span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1477,7 +1521,7 @@
         <div class="skill-key mono" style="margin-bottom:6px;">CERTIFICATIONS</div>
         <div class="list-item">
           <div class="li-title-row">
-            <svg class="cert-icon"><use href="#icon-aws"/></svg>
+            <span class="cert-badge"><svg class="cert-icon"><use href="#icon-aws"/></svg></span>
             <div>
               <div class="li-title">AWS Certified Solutions Architect – Associate</div>
               <div class="li-sub">ID: 31C95TP28MREQKK7</div>
@@ -1493,7 +1537,7 @@
         </div>
         <div class="list-item">
           <div class="li-title-row">
-            <svg class="cert-icon"><use href="#icon-gcp"/></svg>
+            <span class="cert-badge"><svg class="cert-icon"><use href="#icon-gcp"/></svg></span>
             <div>
               <div class="li-title">Google Cloud Certified – Associate Cloud Engineer</div>
               <div class="li-sub">ID: ba8314e123e44bd4966ba4a2ef93ed96</div>
@@ -1715,6 +1759,27 @@
     tiltEl.addEventListener('mouseleave', function(){
       tiltEl.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
     });
+  }
+
+  // Scroll-driven 180° rotate on hero photo
+  var photoFlip = document.getElementById('photoFlip');
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(photoFlip && !prefersReduced){
+    var heroEl = document.querySelector('header.hero');
+    var flipTicking = false;
+    function updatePhotoFlip(){
+      flipTicking = false;
+      var max = heroEl ? heroEl.offsetHeight : 600;
+      var p = Math.min(Math.max(window.scrollY / max, 0), 1);
+      photoFlip.style.transform = 'rotateY(' + (p * 180) + 'deg)';
+    }
+    window.addEventListener('scroll', function(){
+      if(!flipTicking){
+        flipTicking = true;
+        requestAnimationFrame(updatePhotoFlip);
+      }
+    }, {passive:true});
+    updatePhotoFlip();
   }
 
   // Magnetic buttons
