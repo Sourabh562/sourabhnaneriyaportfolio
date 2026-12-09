@@ -772,6 +772,22 @@ section{position:relative;padding:92px 0;overflow:clip}section::before{content:'
 /* Final hover composition: override legacy hover transforms. */
 .req:hover,.project-card:hover,.learn-card:hover,.stat:hover,.skill-group:hover,.contact-box:hover,.two-col>div:hover{transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px))}
 .motion-off .req:hover,.motion-off .project-card:hover,.motion-off .learn-card:hover,.motion-off .stat:hover,.motion-off .skill-group:hover,.motion-off .contact-box:hover,.motion-off .two-col>div:hover{transform:none}
+
+/* AI Travel Agent — animated, responsive architecture */
+.travel-kicker{font-size:11px;letter-spacing:.09em;color:var(--cyan);display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.travel-status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 9px #8de9df80;flex:none}
+.travel-project .project-desc{max-width:850px}.travel-project code{font-family:'JetBrains Mono',monospace;font-size:.91em;color:var(--cyan)}
+.travel-note{margin-top:18px;padding:12px 15px;border:1px solid #3d4554;border-radius:10px;color:var(--muted);font-size:13px;background:#0b122080}.travel-note strong{color:var(--amber)}
+.travel-architecture{margin:26px 0 0;padding:24px;background:#0b1220;border:1px solid #354660;border-radius:16px;position:relative;overflow:hidden}
+.travel-arch-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}.travel-arch-header h4{font-size:23px;line-height:1.3;letter-spacing:-.035em}.travel-flow-status{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:10px}.travel-example{background:#111c2c;border:1px solid #2e4058;padding:12px 16px;border-radius:10px;margin-bottom:22px}.travel-example span{font-size:10px;color:var(--cyan);letter-spacing:.08em}.travel-example p{font-size:14px;color:#c5d1e6}
+.travel-flow{max-width:780px;margin:auto;display:flex;flex-direction:column;align-items:center}.travel-node{width:100%;min-width:0;padding:14px 13px;border:1px solid #354760;border-radius:11px;background:linear-gradient(145deg,#18263b,#111b2c);display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;position:relative;line-height:1.5}.travel-node strong{font-size:15px;color:var(--text);overflow-wrap:anywhere}.travel-node small{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}.travel-node-no{font-size:10px;letter-spacing:.06em;color:var(--cyan)}.travel-input-row{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center;width:100%}.travel-node-primary{background:linear-gradient(135deg,#17333c,#142437);border-color:#4f9d9e;max-width:620px}.travel-node-primary strong{color:var(--cyan);font-size:17px}.travel-model-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}.travel-node-model{border-color:#78664e;background:linear-gradient(145deg,#2d2929,#1a202f)}.travel-node-model .travel-node-no{color:var(--amber)}.travel-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}.travel-tool{border-color:#456779}.travel-tool-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#1c3a45;color:var(--cyan)}.travel-tool-icon svg{width:20px;height:20px}.travel-tool-tag{color:var(--amber);font-size:10px;margin-top:2px}.travel-data{border-style:dashed;max-width:620px;background:#121c2a}.travel-output{margin-top:0}
+.travel-arrow{position:relative;color:var(--cyan);flex:none}.travel-arrow.horizontal{height:2px;width:100%;background:#467a80}.travel-arrow.down,.travel-arrow.both{width:2px;height:29px;background:#467a80}.travel-arrow::after{content:'';position:absolute;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor}.travel-arrow.horizontal::after{right:3px;top:-3px;transform:rotate(-45deg)}.travel-arrow.down::after,.travel-arrow.both::after{bottom:2px;left:-3px;transform:rotate(45deg)}.travel-arrow.both::before{content:'';position:absolute;width:7px;height:7px;border-left:2px solid currentColor;border-top:2px solid currentColor;top:2px;left:-3px;transform:rotate(45deg)}.travel-loop{font-size:11px;color:var(--amber);text-align:center;padding:11px 0;line-height:1.5}.travel-loop span{color:var(--cyan);font-size:17px;vertical-align:-1px;padding:0 4px}.travel-return{color:var(--cyan)}.travel-legend{border-top:1px solid #29364c;margin-top:20px;padding-top:13px;display:flex;flex-wrap:wrap;gap:10px 19px;font-size:10px;color:var(--muted);align-items:center}.travel-legend span{display:flex;align-items:center;gap:6px}.travel-legend i{width:7px;height:7px;border-radius:50%;background:var(--cyan)}.travel-legend span:nth-child(2) i{background:var(--amber)}
+@keyframes travelNodePulse{0%,20%,100%{box-shadow:none}5%,12%{border-color:var(--cyan);box-shadow:0 0 22px #8de9df30,inset 0 0 18px #8de9df0b}}
+@keyframes travelArrowPulse{0%,20%,100%{opacity:.55}5%,12%{opacity:1;filter:drop-shadow(0 0 4px var(--cyan));background:var(--cyan)}}
+.motion-enabled .travel-node{animation:travelNodePulse 10s infinite var(--phase,0s)}.motion-enabled .travel-arrow{animation:travelArrowPulse 10s infinite var(--phase,0s)}.motion-enabled .travel-status-dot{animation:pulse 1.8s infinite}
+@media(max-width:620px){.travel-architecture{padding:14px}.travel-input-row{grid-template-columns:1fr;justify-items:center}.travel-arrow.horizontal{width:2px;height:29px}.travel-arrow.horizontal::after{bottom:2px;left:-3px;top:auto;right:auto;transform:rotate(45deg)}.travel-model-row{grid-template-columns:1fr}.travel-tools{grid-template-columns:1fr;gap:8px}.travel-tool{display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:10px;text-align:left;align-items:center;justify-items:start}.travel-tool-icon{grid-row:1/3}.travel-tool strong{grid-column:2;grid-row:1}.travel-tool small{grid-column:2;grid-row:2}.travel-tool-tag{grid-column:3;grid-row:1/3}.travel-arch-header h4{font-size:20px}.travel-node small{font-size:11px}.travel-legend{gap:7px 12px}}
+@media(prefers-reduced-motion:reduce){.travel-node,.travel-arrow,.travel-status-dot{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -989,7 +1005,7 @@ section{position:relative;padding:92px 0;overflow:clip}section::before{content:'
       <a href="#experience" data-nav><span class="num">01</span>experience</a>
       <a href="#skills" data-nav><span class="num">02</span>stack</a>
       <a href="#project" data-nav><span class="num">03</span>project</a>
-      <a href="#learning" data-nav><span class="num">04</span>spring-ai</a>
+      <a href="#travel-agent" data-nav><span class="num">04</span>travel agent</a>
       <a href="#contact" data-nav><span class="num">05</span>contact</a>
     </div>
     <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true" aria-label="Toggle animation effects">Motion on</button>
@@ -1003,7 +1019,7 @@ section{position:relative;padding:92px 0;overflow:clip}section::before{content:'
     <a href="#experience" data-nav data-mnav><span class="num">01</span>experience</a>
     <a href="#skills" data-nav data-mnav><span class="num">02</span>stack</a>
     <a href="#project" data-nav data-mnav><span class="num">03</span>project</a>
-    <a href="#learning" data-nav data-mnav><span class="num">04</span>spring-ai</a>
+    <a href="#travel-agent" data-nav data-mnav><span class="num">04</span>travel agent</a>
     <a href="#contact" data-nav data-mnav><span class="num">05</span>contact</a>
    </div>
   </div>
@@ -1400,142 +1416,63 @@ section{position:relative;padding:92px 0;overflow:clip}section::before{content:'
 </div>
 </section>
 
-<section id="learning">
+<section id="travel-agent">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-index mono">§ 04</span>
-      <span class="sec-title-wrap"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 4.6L5.5 9.5l4.6 1.9L12 16l1.9-4.6 4.6-1.9-4.6-1.9L12 3Z"/><path d="M5 19l.7-1.7L7.5 16.5 5.8 15.8 5 14l-.8 1.8-1.7.7 1.7.7L5 19Z"/></svg><span class="sec-title">Learning &amp; Development</span></span>
-      <span class="sec-sub">separate from work experience</span>
+      <span class="sec-title-wrap"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-8l-5-3-5 3v8M3 17l4-4m14 4-4-4M12 10V3m-3 3 3-3 3 3M7 21h10"/></svg><span class="sec-title">AI Travel Agent</span></span>
+      <span class="sec-sub">personal project · agentic AI</span>
     </div>
-
-    <div class="learning-banner">
-      <div class="left">
-        <span class="badge">IN PROGRESS</span>
-        <span class="txt">Spring AI — AI Integration with Spring Boot</span>
+    <article class="project-card spot travel-project">
+      <div class="travel-kicker mono"><span class="travel-status-dot"></span>SPRING AI · PROTOTYPE</div>
+      <h3 class="project-title">Intelligent Travel Planning Assistant</h3>
+      <div class="project-sub">Java 21 · Spring Boot · Spring AI · OpenAI</div>
+      <p class="project-desc">A conversational AI agent that plans trips, searches flight and hotel options, handles simulated bookings and provides weather guidance by reasoning over user requests and invoking dedicated Java tools.</p>
+      <div class="project-stack" aria-label="Technology stack">
+        <span class="chip">Java 21</span><span class="chip">Spring Boot</span><span class="chip">Spring AI</span><span class="chip">GPT-4o-mini</span><span class="chip">REST APIs</span><span class="chip">@Tool</span><span class="chip">Chat Memory</span><span class="chip">Java Streams</span><span class="chip">Thymeleaf</span><span class="chip">Tailwind CSS</span>
       </div>
-      <div class="progress-wrap">
-        <div class="progress-track"><div class="progress-fill"></div></div>
-        <span class="progress-label">26 modules</span>
-      </div>
-    </div>
-
-    <div class="learn-grid">
-      <div class="learn-card spot">
-        <div class="lc-title">LLM Integration &amp; Core APIs</div>
-        <p>Mastered ChatClient/ChatModel abstraction for integrating multiple LLM providers (OpenAI, Ollama) into Spring Boot; practised multi-model orchestration using @Qualifier-based bean configuration.</p>
-      </div>
-      <div class="learn-card spot">
-        <div class="lc-title">Prompt Engineering</div>
-        <p>Applied system/user/assistant message roles, PromptTemplate with dynamic placeholders, external .st file loading, and structured output parsing.</p>
-      </div>
-      <div class="learn-card spot">
-        <div class="lc-title">Advisors &amp; Observability</div>
-        <p>Implemented Advisor middleware (SimpleLoggerAdvisor, SafeGuardAdvisor, MessageChatMemoryAdvisor); built a custom TokenPrintAdvisor to track token usage for cost management.</p>
-      </div>
-      <div class="learn-card spot">
-        <div class="lc-title">Streaming &amp; Chat Memory</div>
-        <p>Integrated Flux-based streaming responses; implemented multi-user chat memory with session isolation via conversationId, backed by JDBC persistence.</p>
-      </div>
-      <div class="learn-card spot">
-        <div class="lc-title">RAG Pipeline &amp; Vector Search</div>
-        <p>Built end-to-end RAG pipelines on a MariaDB vector store with embedding generation and cosine-similarity search, using QuestionAnswerAdvisor and RetrievalAugmentationAdvisor.</p>
-      </div>
-      <div class="learn-card spot">
-        <div class="lc-title">Model Context Protocol (MCP)</div>
-        <p>Studied MCP client-server architecture and Stdio/HTTP transport layers; integrated the FileSystem MCP server with Spring AI to drive file operations via natural-language prompts.</p>
-      </div>
-    </div>
-
-    <div class="arch-wrap">
-      <div class="arch-label">
-        <span class="mono">spring_ai_pipeline.svg</span>
-        <span class="arch-hint mono">swipe to explore →</span>
-      </div>
-      <div class="arch-scroll">
-      <svg class="arch-svg" viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg" aria-label="Spring AI RAG and MCP pipeline architecture diagram">
-
-        <!-- clients -> ChatClient -->
-        <path class="arch-line" d="M110 90 L 300 170" />
-        <path class="arch-line" d="M490 90 L 300 170" />
-
-        <!-- ChatClient -> advisors -->
-        <path class="arch-line" d="M300 220 L 130 300" />
-        <path class="arch-line" d="M300 220 L 310 300" />
-        <path class="arch-line" d="M300 220 L 490 300" />
-        <path class="arch-line" d="M300 220 L 670 300" />
-
-        <!-- advisors -> RAG retrieval -->
-        <path class="arch-line" d="M130 350 L 400 415" />
-        <path class="arch-line" d="M310 350 L 400 415" />
-        <path class="arch-line" d="M490 350 L 400 415" />
-        <path class="arch-line" d="M670 350 L 400 415" />
-
-        <!-- advisors -> MCP client -->
-        <path class="arch-line" d="M130 350 L 700 460" />
-        <path class="arch-line" d="M310 350 L 700 460" />
-
-        <!-- retrieval / mcp -> data + models -->
-        <path class="arch-line" d="M400 440 L 300 545" />
-        <path class="arch-line" d="M700 485 L 300 545" />
-        <path class="arch-line" d="M400 440 L 620 545" />
-        <path class="arch-line" d="M700 485 L 620 545" />
-
-        <!-- animated request pulses -->
-        <circle class="arch-pulse-amber ap4" r="3.4"/>
-        <circle class="arch-pulse-amber ap5" r="3.4"/>
-        <circle class="arch-pulse-amber ap6" r="3.4"/>
-
-        <!-- CLIENT LAYER -->
-        <g>
-          <rect class="arch-box" x="50" y="50" width="120" height="42" rx="8"/>
-          <text class="arch-text" x="110" y="76" text-anchor="middle">Web Chat UI</text>
-          <rect class="arch-box" x="430" y="50" width="120" height="42" rx="8"/>
-          <text class="arch-text" x="490" y="76" text-anchor="middle">/api/chat</text>
-        </g>
-        <text class="arch-tier" x="20" y="35">CLIENT LAYER</text>
-
-        <!-- SPRING AI CORE -->
-        <rect class="arch-box arch-box-accent-amber" x="185" y="170" width="230" height="50" rx="8"/>
-        <text class="arch-text-accent-amber" x="300" y="199" text-anchor="middle">ChatClient · Spring AI</text>
-        <text class="arch-tier" x="20" y="158">SPRING AI CORE</text>
-
-        <!-- ADVISOR CHAIN -->
-        <g>
-          <rect class="arch-box" x="60" y="300" width="140" height="50" rx="8"/>
-          <text class="arch-text" x="130" y="330" text-anchor="middle">Logger Advisor</text>
-          <rect class="arch-box" x="240" y="300" width="140" height="50" rx="8"/>
-          <text class="arch-text" x="310" y="323" text-anchor="middle">SafeGuard</text>
-          <text class="arch-text" x="310" y="338" text-anchor="middle">Advisor</text>
-          <rect class="arch-box" x="420" y="300" width="140" height="50" rx="8"/>
-          <text class="arch-text" x="490" y="323" text-anchor="middle">ChatMemory</text>
-          <text class="arch-text" x="490" y="338" text-anchor="middle">(JDBC)</text>
-          <rect class="arch-box" x="600" y="300" width="140" height="50" rx="8"/>
-          <text class="arch-text" x="670" y="323" text-anchor="middle">TokenPrint</text>
-          <text class="arch-text" x="670" y="338" text-anchor="middle">Advisor</text>
-        </g>
-        <text class="arch-tier" x="20" y="288">ADVISOR CHAIN</text>
-
-        <!-- RETRIEVAL & TOOLS -->
-        <rect class="arch-box arch-box-dim" x="320" y="415" width="160" height="44" rx="8"/>
-        <text class="arch-text-dim" x="400" y="437" text-anchor="middle">QuestionAnswer</text>
-        <text class="arch-text-dim" x="400" y="451" text-anchor="middle">Advisor → RAG</text>
-        <rect class="arch-box arch-box-dim" x="630" y="460" width="140" height="44" rx="8"/>
-        <text class="arch-text-dim" x="700" y="482" text-anchor="middle">MCP Client</text>
-        <text class="arch-text-dim" x="700" y="496" text-anchor="middle">Stdio / HTTP</text>
-        <text class="arch-tier" x="20" y="403">RETRIEVAL &amp; TOOLS</text>
-
-        <!-- DATA & MODELS -->
-        <rect class="arch-box" x="190" y="545" width="220" height="50" rx="8"/>
-        <text class="arch-text" x="300" y="567" text-anchor="middle">MariaDB Vector Store</text>
-        <text class="arch-text" x="300" y="582" text-anchor="middle">pgvector · cosine-sim</text>
-        <rect class="arch-box arch-box-amber" x="440" y="545" width="270" height="50" rx="8"/>
-        <text class="arch-text-amber" x="575" y="567" text-anchor="middle">LLM Providers: OpenAI · Ollama</text>
-        <text class="arch-text-amber" x="575" y="582" text-anchor="middle">streamed response via Flux</text>
-        <text class="arch-tier" x="20" y="533">DATA &amp; MODELS</text>
-
-      </svg>
-      </div>
-    </div>
+      <ul>
+        <li>Integrated OpenAI GPT-4o-mini using Spring AI's ChatClient and ChatModel abstractions for natural-language travel planning and model-driven tool selection.</li>
+        <li>Designed FlightTools, HotelTools and WeatherTools with descriptive <code>@Tool</code> annotations to search flights, check flight status, find hotels by city and budget, simulate bookings and retrieve sample weather forecasts.</li>
+        <li>Enabled conditional and sequential tool calling: the model selects relevant tools, Spring AI executes Java methods and returns results to the model until it can compose a travel recommendation.</li>
+        <li>Used Java Flight and Hotel data models and Stream API filtering to match route, price and other travel preferences against in-memory sample data.</li>
+        <li>Maintained multi-turn conversation context through MessageWindowChatMemory, chat memory advisors and conversation IDs.</li>
+        <li>Exposed REST APIs and built a Thymeleaf / Tailwind CSS chat interface with light and dark mode; configured the OpenAI API key through environment variables.</li>
+      </ul>
+      <p class="travel-note"><strong>Prototype scope:</strong> Flight, hotel, booking and weather operations use demonstration data. Live provider APIs can be integrated later.</p>
+      <figure class="travel-architecture" aria-labelledby="travel-flow-title">
+        <figcaption class="travel-arch-header">
+          <div><div class="travel-kicker mono">SYSTEM ARCHITECTURE</div><h4 id="travel-flow-title">How the agent works</h4></div>
+          <span class="travel-flow-status mono"><span class="travel-status-dot"></span>Animated request flow</span>
+        </figcaption>
+        <div class="travel-example"><span class="mono">EXAMPLE QUERY</span><p>“Plan a trip to Goa within my budget and check the weather.”</p></div>
+        <div class="travel-flow">
+          <div class="travel-input-row">
+            <div class="travel-node" style="--phase:0s"><span class="travel-node-no mono">01 / INPUT</span><strong>Traveller · Chat UI</strong><small>Thymeleaf · Tailwind CSS</small></div>
+            <div class="travel-arrow horizontal" aria-hidden="true" style="--phase:.3s"></div>
+            <div class="travel-node" style="--phase:1s"><span class="travel-node-no mono">02 / BACKEND</span><strong>Spring Boot REST API</strong><small>Message + conversation ID</small></div>
+          </div>
+          <div class="travel-arrow down" aria-hidden="true" style="--phase:1.6s"></div>
+          <div class="travel-node travel-node-primary" style="--phase:2s"><span class="travel-node-no mono">03 / ORCHESTRATION</span><strong>Spring AI · ChatClient</strong><small>System prompt · tool registration · chat memory advisor</small></div>
+          <div class="travel-arrow both" aria-hidden="true" style="--phase:2.5s"></div>
+          <div class="travel-model-row">
+            <div class="travel-node travel-node-model" style="--phase:3s"><span class="travel-node-no mono">CONTEXT</span><strong>Chat Memory</strong><small>MessageWindowChatMemory · session history</small></div>
+            <div class="travel-node travel-node-model" style="--phase:3s"><span class="travel-node-no mono">04 / REASONING</span><strong>OpenAI GPT-4o-mini</strong><small>Via ChatModel · chooses relevant tools</small></div>
+          </div>
+          <div class="travel-loop mono"><span>↕</span> Tool requests &amp; results via Spring AI <span>↕</span></div>
+          <div class="travel-tools">
+            <div class="travel-node travel-tool" style="--phase:4.6s"><span class="travel-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>FlightTools</strong><small>Search · book · status</small><span class="travel-tool-tag mono">@Tool</span></div>
+            <div class="travel-node travel-tool" style="--phase:5.2s"><span class="travel-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v16M2 21h20M9 21v-5h6v5M7 7h2m6 0h2M7 11h2m6 0h2"/></svg></span><strong>HotelTools</strong><small>Search · filter · book</small><span class="travel-tool-tag mono">@Tool</span></div>
+            <div class="travel-node travel-tool" style="--phase:5.8s"><span class="travel-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h12a4 4 0 0 0 0-8h-1a6 6 0 0 0-11-1 4.5 4.5 0 0 0 0 9Z"/><path d="M5 3v2M2 7h2m4-4 1 2"/></svg></span><strong>WeatherTools</strong><small>City · date · forecast</small><span class="travel-tool-tag mono">@Tool</span></div>
+          </div>
+          <div class="travel-arrow both" aria-hidden="true" style="--phase:6.1s"></div>
+          <div class="travel-node travel-data" style="--phase:6.5s"><span class="travel-node-no mono">05 / TOOL EXECUTION</span><strong>Java business logic &amp; mock data</strong><small>Flight / Hotel models · Java Lists · Stream API filters · sample weather</small></div>
+          <div class="travel-loop travel-return mono"><span>↑</span> Results returned to ChatClient &amp; model · repeat if needed</div>
+          <div class="travel-node travel-node-primary travel-output" style="--phase:8.3s"><span class="travel-node-no mono">06 / RESPONSE</span><strong>Personalized travel recommendation</strong><small>Model composes answer → REST API → traveller's chat UI</small></div>
+        </div>
+        <div class="travel-legend mono"><span><i></i>Request / response</span><span><i></i>Tool execution &amp; context</span><span>Illustrative flow · tools called only as needed</span></div>
+      </figure>
+    </article>
   </div>
 </section>
 
@@ -1629,7 +1566,7 @@ const toggle=$('#motionToggle'), menu=$('#menuBtn'), mobile=$('#mobileMenu');
 function closeMenu(){menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu');mobile.classList.remove('open');mobile.inert=true;}
 closeMenu();menu.addEventListener('click',()=>{let open=menu.getAttribute('aria-expanded')==='true';if(open)closeMenu();else{menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Close menu');mobile.inert=false;mobile.classList.add('open')}});$$('[data-mnav]').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 const track=$('#marqueeTrack');track.innerHTML+=track.innerHTML;
-const elements=$$('.sec-head,.summary-text,.stat,.req,.skill-group,.project-card,.learning-banner,.learn-card,#learning .arch-wrap,.two-col>div,.contact-box');
+const elements=$$('.sec-head,.summary-text,.stat,.req,.skill-group,.project-card,.two-col>div,.contact-box');
 const stats=$$('.stat .num');const statFinal=stats.map(n=>n.textContent.trim());let counted=false;
 function count(){if(counted)return;counted=true;stats.forEach((n,i)=>{let raw=statFinal[i],m=raw.match(/\d+(?:\.\d+)?/);if(!m)return;let start=performance.now(),v=Number(m[0]),dec=m[0].includes('.')?1:0;function tick(t){if(!motion){n.textContent=raw;return}let p=Math.min(1,(t-start)/1200);n.textContent=raw.replace(m[0],(v*(1-(1-p)**3)).toFixed(dec));if(p<1)requestAnimationFrame(tick);else n.textContent=raw}requestAnimationFrame(tick)})}
 let obs;function revealSetup(){if(obs)obs.disconnect();elements.forEach(e=>{e.classList.add('motion-reveal');e.classList.remove('visible')});if(!motion||!('IntersectionObserver'in window)){elements.forEach(e=>e.classList.add('visible'));return}obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');if(e.target.classList.contains('stat'))count();obs.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -20px 0px'});elements.forEach(e=>obs.observe(e))}
